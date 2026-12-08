@@ -1,0 +1,12 @@
+{
+  "total_documents": 165,
+  "categories": {
+    "email": 55,
+    "resume": 55,
+    "scientific_publication": 55
+  },
+  "cv_accuracy_5fold": 0.9333,
+  "total_ocr_boxes": 9155,
+  "mean_ocr_conf": 0.9324,
+  "avg_boxes_per_doc": 55.5
+}

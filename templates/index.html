@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multimodal Document Intelligence System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/mm.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">MM</div>
+        <div>
+          <h1>Multimodal Document Intelligence System</h1>
+          <p>CV Visual Layout + RapidOCR + Fusion Classifier + Document RAG + 3D Multimodal Space</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="status-pill" id="statusPill">Loading…</span>
+        <label class="btn btn-primary" for="uploadInput">Analyze Document</label>
+        <input id="uploadInput" type="file" accept="image/*" hidden>
+        <button id="themeBtn" type="button">Theme</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">Scanned Documents</div>
+        <div class="kpi-val" id="kpiDocs">—</div>
+        <div class="kpi-sub">RVL-CDIP email, resume, scientific</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">5-Fold Fusion Accuracy</div>
+        <div class="kpi-val" id="kpiAcc">—</div>
+        <div class="kpi-sub">CV layout + TF-IDF text fusion</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">OCR Bounding Boxes</div>
+        <div class="kpi-val" id="kpiBoxes">—</div>
+        <div class="kpi-sub" id="kpiAvgBoxes">Extracted via RapidOCR</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Mean OCR Confidence</div>
+        <div class="kpi-val" id="kpiConf">—</div>
+        <div class="kpi-sub">Across real scanned pages</div>
+      </article>
+    </section>
+
+    <main class="grid-main">
+      <aside class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Document Corpus</h2>
+          <span class="panel-sub" id="docCount">0</span>
+        </div>
+        <select id="catSelect">
+          <option value="all">All Categories</option>
+          <option value="email">Email</option>
+          <option value="resume">Resume</option>
+          <option value="scientific_publication">Scientific Publication</option>
+        </select>
+        <div class="doc-list" id="docList"></div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="docTitle">Document Inspector</h2>
+            <div class="panel-sub" id="docMeta">Hover any OCR region to inspect extracted text</div>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <div class="doc-frame">
+            <img id="docImg" alt="Scanned document" src="">
+            <svg id="docSvg" class="doc-svg"></svg>
+          </div>
+        </div>
+        <div class="rag-box" id="hoverText">Hover an OCR box above to inspect text &amp; confidence.</div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">CV + OCR + RAG Q&amp;A</h2>
+        </div>
+        <div class="vis-grid" id="visGrid"></div>
+        <form id="ragForm" style="display:flex;gap:8px">
+          <input id="ragInput" class="input" type="text" value="clinical study nicotine concentration results" placeholder="Ask across all scanned documents…">
+          <button type="submit" class="btn-primary">Ask</button>
+        </form>
+        <div class="rag-box" id="ragAnswer">Running multimodal RAG…</div>
+        <h3 class="panel-title" style="font-size:14px;margin:8px 0">3D Multimodal Space</h3>
+        <div class="three-stage" id="mm3d">
+          <div class="three-hud">
+            <span id="hover3d">Ink Density × OCR Boxes × Semantic SVD1</span>
+            <span>Three.js</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/mm.js"></script>
+</body>
+</html>
